@@ -7,15 +7,15 @@ Other important use cases are to build various summaries of data holdings to rep
 # Index schema version 1.0
 
 | Field       | Postgres Type  | Description |
-|:------------|:---------------|-------------|
+|:---------------|:------------------|-------------|
 |`id`         |serial/int      |A row identifier, auto-incrementing|
 |`network`    |varchar(2)      |Network identifier, e.g. SEED network code|
 |`station`    |varchar(5)      |Station identifier, e.g. SEED station code|
 |`location`   |varchar(2)      |Location identifier, e.g. SEED location ID|
 |`channel`    |varchar(3)      |Channel identifier, e.g. SEED channel codes|
 |`quality`    |varchar(1)      |Quality identifier, e.g. SEED quality indicator|
-|`starttime`  |timestamp w/TZ  |Earliest time for data section with microsecond resolution|
-|`endtime`    |timestamp w/TZ  |Latest time for data section with microsecond resolution|
+|`starttime`  |timestamp&nbsp;w/TZ  |Earliest time for data section with microsecond resolution|
+|`endtime`    |timestamp&nbsp;w/TZ  |Latest time for data section with microsecond resolution|
 |`samplerate` |numeric(10,6)   |Reference sample rate in samples/second|
 |`filename`   |varchar(256)    |Name of file containing data|
 |`byteoffset` |numeric(15,0)   |Byte offset in file to beginning of data section|
