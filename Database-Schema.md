@@ -37,7 +37,7 @@ Other important use cases are to build various summaries of data holdings to rep
 1. A reference, nominal sample rate for the time spans in the entry, which matches one of the spans. When this value is not appropriate the for all time spans the actual sample rates are in the `timerates` field.
 
 2. Defined data format identifiers:
-    * *NULL*: same as `ms`
+    * **NULL**: same as `ms`
     * `ms`: miniSEED format, unspecified version
     * `ms2`: miniSEED format, as defined by SEED 2.x
     * `sac`: SAC, Seismic Analysis Code, format
