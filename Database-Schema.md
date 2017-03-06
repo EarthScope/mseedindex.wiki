@@ -4,10 +4,10 @@ One of the main uses is to efficiently search for and access data by minimizing 
 
 Other important use cases are to build various summaries of data holdings to report data availability, synchronize holdings, etc.
 
-* [PostgreSQL schema version 1.0](PostgreSQL-schema-version-1.0)
-* [SQLite schema version 1.0](SQLite-schema-version-1.0)
-* [PostgreSQL CREATE statement](PostgreSQL-CREATE-statement)
-* [Suggested PostgreSQL indexes](Suggested-PostgreSQL-indexes)
+* [PostgreSQL schema version 1.0](postgresql-schema-version-10)
+* [SQLite schema version 1.0](sqlite-schema-version-10)
+* [PostgreSQL CREATE statement](postgresql-create-statement)
+* [Suggested PostgreSQL indexes](suggested-postgresql-indexes)
 
 # PostgreSQL schema version 1.0
 
