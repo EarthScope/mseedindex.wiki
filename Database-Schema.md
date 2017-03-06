@@ -4,10 +4,15 @@ One of the main uses is to efficiently search for and access data by minimizing 
 
 Other important use cases are to build various summaries of data holdings to report data availability, synchronize holdings, etc.
 
-# Index schema version 1.0
+* [PostgreSQL schema version 1.0](PostgreSQL-schema-version-1.0)
+* [SQLite schema version 1.0](SQLite-schema-version-1.0)
+* [PostgreSQL CREATE statement](PostgreSQL-CREATE-statement)
+* [Suggested PostgreSQL indexes](Suggested-PostgreSQL-indexes)
+
+# PostgreSQL schema version 1.0
 
 | Field       | Postgres Type  | Description |
-|:---------------|:------------------|-------------|
+|:------------|:---------------|-------------|
 |`id`         |serial/int      |A row identifier, auto-incrementing|
 |`network`    |varchar(2)      |Network identifier, e.g. SEED network code|
 |`station`    |varchar(5)      |Station identifier, e.g. SEED station code|
@@ -24,10 +29,56 @@ Other important use cases are to build various summaries of data holdings to rep
 |`timeindex`  |hstore          |A set of key-value pairs, where keys are epoch times and values are byte offsets|
 |`timespans`  |numrange[]      |Array of epoch time value ranges, the start and stop of each segment of data in section|
 |`timerates`  |numeric(10,6)[] |Array of sample rates corresponding to the `timespans`.  If **NULL** the reference _samplerate_ value is appropriate for all spans.|
-|`format` ^2  |varchar(8)      |Identifier for data format.  If **NULL** the format is miniSEED.|
+|`format`<sup>2</sup>  |varchar(8)      |Identifier for data format.  If **NULL** the format is miniSEED.|
 |`filemodtime`|timestamp&nbsp;w/TZ  |Modification time of the file|
 |`updated`    |timestamp&nbsp;w/TZ  |Time of last update of the data section, changed when MD5 changes.  If no existing time present, will be the same as the modification time.|
 |`scanned`    |timestamp&nbsp;w/TZ  |Time of last scan and update to this entry.|
+
+1. A reference, nominal sample rate for the time spans in the entry, which matches one of the spans. Variations in sample rate, beyond tolerance for continuity, are tracked in the timerates field.
+
+2. Defined data format identifiers:
+
+** *NULL*: same as `ms`
+** `ms`: miniSEED format, unspecified version
+** `ms2`: miniSEED format, as defined by SEED 2.x
+** `sac`: SAC, Seismic Analysis Code, format
+** `gse2`: GSE 2.x or IMS 1.x format
+
+Only data records that contain time coverage (one or more samples and a non-zero sample rate) contribute to the time spans in the `timespans` field.  For entries with no time coverage, e.g. log records, SOH records, etc., `timespans` will be NULL.
+
+In some cases the `starttime` and `endtime` fields for a section can be different than the start and end times of spans in the `timespans` array. This can occur when there are record times with no coverage (0 samples or 0 sample rate) that are earlier or later than all spans with coverage.
+
+## SQLite schema version 1.0
+
+The fields in the SQLite flavor of the schema have the same meaning as with PostgreSQL, but due to limitations have different data types and not row id is included.  The typing and field structure for SQLite are described below.
+
+| Field       | SQlite Type    | Structure |
+|:------------|:---------------|-------------|
+|`network`    |TEXT    |String|
+|`station`    |TEXT    |String|
+|`location`   |TEXT    |String|
+|`channel`    |TEXT    |String|
+|`quality`    |TEXT    |String (single character)|
+|`starttime`  |TEXT    |String in format: 'YYYY-MM-DDTHH:MM:SS.ssssss', always UTC|
+|`endtime`    |TEXT    |String in format: 'YYYY-MM-DDTHH:MM:SS.ssssss', always UTC|
+|`samplerate` |REAL    |Floating point number|
+|`filename`   |TEXT    |String|
+|`byteoffset` |INTEGER |Integer|
+|`bytes`      |INTEGER |Integer|
+|`hash`       |TEXT    |String of MD5 hash|
+|`timeindex`  |TEXT    |String in format: 'time1=>offset1,time2=>offset2,time3=>offset3,...,latest=>[0|1]'|
+|`timespans`  |TEXT    |String in format: '[start1:end1],[start2:end2],[start3:end3],...'|
+|`timerates`  |TEXT    |String in format: 'rate1,rate2,rate3,...'|
+|`format`     |TEXT    |String|
+|`filemodtime`|TEXT    |String in format: 'YYYY-MM-DDTHH:MM:SS.ssssss', always UTC|
+|`updated`    |TEXT    |String in format: 'YYYY-MM-DDTHH:MM:SS.ssssss', always UTC|
+|`scanned`    |TEXT    |String in format: 'YYYY-MM-DDTHH:MM:SS.ssssss', always UTC|
+
+For `timeindex` and `timespans` values the _time_, _start_ and _end_ elements are in epoch time format (seconds since the Unix/POSIX epoch) with up to microsecond resolution.
+
+For `timeindex`, the _offset_ elements are offsets in bytes.
+
+For `timerates`, the _rate_ elements are floating point values. 
 
 ## PostgreSQL CREATE statement
 
