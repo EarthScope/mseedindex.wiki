@@ -6,8 +6,8 @@ Other important use cases are to build various summaries of data holdings to rep
 
 # Index schema version 1.0
 
-| Field      | Postgres Type  | Description |
-|------------|----------------|-------------|
+| Field       | Postgres Type  | Description |
+|:------------|:---------------|-------------|
 |`id`         |serial/int      |A row identifier, auto-incrementing|
 |`network`    |varchar(2)      |Network identifier, e.g. SEED network code|
 |`station`    |varchar(5)      |Station identifier, e.g. SEED station code|
