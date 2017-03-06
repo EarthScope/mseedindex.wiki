@@ -6,9 +6,28 @@ Other important use cases are to build various summaries of data holdings to rep
 
 # Index schema version 1.0
 
-| Field     | Type           | Description |
-|-----------|----------------|-------------|
-|id         |serial/int      | A row identifier, auto-incrementing|
+| Field      | Postgres Type  | Description |
+|------------|----------------|-------------|
+|`id`         |serial/int      |A row identifier, auto-incrementing|
+|`network`    |varchar(2)      |Network identifier, e.g. SEED network code|
+|`station`    |varchar(5)      |Station identifier, e.g. SEED station code|
+|`location`   |varchar(2)      |Location identifier, e.g. SEED location ID|
+|`channel`    |varchar(3)      |Channel identifier, e.g. SEED channel codes|
+|`quality`    |varchar(1)      |Quality identifier, e.g. SEED quality indicator|
+|`starttime`  |timestamp w/TZ  |Earliest time for data section with microsecond resolution|
+|`endtime`    |timestamp w/TZ  |Latest time for data section with microsecond resolution|
+|`samplerate` |numeric(10,6)   |Reference sample rate in samples/second|
+|`filename`   |varchar(256)    |Name of file containing data|
+|`byteoffset` |numeric(15,0)   |Byte offset in file to beginning of data section|
+|`bytes`      |numeric(15,0)   |Total number of bytes in the data section|
+|`hash`       |varchar(64)     |MD5 hash of data section|
+|`timeindex`  |hstore          |A set of key-value pairs, where keys are epoch times and values are byte offsets|
+|`timespans`  |numrange[]      |Array of epoch time value ranges, the start and stop of each segment of data in section|
+|`timerates`  |numeric(10,6)[] |Array of sample rates corresponding to the `timespans`.  If **NULL** the reference _samplerate_ value is appropriate for all spans.|
+|`format` ^2  |varchar(8)      |Identifier for data format.  If **NULL** the format is miniSEED.|
+|`filemodtime`|timestamp w/TZ  |Modification time of the file|
+|`updated`    |timestamp w/TZ  |Time of last update of the data section, changed when MD5 changes.  If no existing time present, will be the same as the modification time.|
+|`scanned`    |timestamp w/TZ  |Time of last scan and update to this entry.|
 
 ## PostgreSQL CREATE statement
 
