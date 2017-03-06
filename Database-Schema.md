@@ -1,8 +1,19 @@
-# Data base schema
+The database schema is designed to serve as an index and summary of time series data to address multiple use cases.
 
-Index schema version 1.0
+One of the main uses is to efficiently search for and access data by minimizing the need to read data unnecessarily.  To this end, a row in the indexing schema represents a contiguous section, aka byte range, of a file containing data from the same time series.  For miniSEED this means a section of a file containing data records from the same network, station, location, channel and quality.   The data section may contain out of order records (although it is better if they are in time order) or time tears (gaps or overlaps) but it will be the same time series.
+
+Other important use cases are to build various summaries of data holdings to report data availability, synchronize holdings, etc.
+
+# Index schema version 1.0
+
+| Field     | Type           | Description |
+|-----------|----------------|-------------|
+|id         |serial/int      | A row identifier, auto-incrementing|
 
 ## PostgreSQL CREATE statement
+
+A create statement and suggested indexes for [PostgreSQL](https://www.postgresql.org/) are below.  For increased access efficiency with very large data sets, this table may also be partitioned on start time, or some other field that makes sense for the set.
+
 ```SQL
 CREATE TABLE tsindex
 (
