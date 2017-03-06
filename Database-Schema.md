@@ -25,9 +25,9 @@ Other important use cases are to build various summaries of data holdings to rep
 |`timespans`  |numrange[]      |Array of epoch time value ranges, the start and stop of each segment of data in section|
 |`timerates`  |numeric(10,6)[] |Array of sample rates corresponding to the `timespans`.  If **NULL** the reference _samplerate_ value is appropriate for all spans.|
 |`format` ^2  |varchar(8)      |Identifier for data format.  If **NULL** the format is miniSEED.|
-|`filemodtime`|timestamp w/TZ  |Modification time of the file|
-|`updated`    |timestamp w/TZ  |Time of last update of the data section, changed when MD5 changes.  If no existing time present, will be the same as the modification time.|
-|`scanned`    |timestamp w/TZ  |Time of last scan and update to this entry.|
+|`filemodtime`|timestamp&nbsp;w/TZ  |Modification time of the file|
+|`updated`    |timestamp&nbsp;w/TZ  |Time of last update of the data section, changed when MD5 changes.  If no existing time present, will be the same as the modification time.|
+|`scanned`    |timestamp&nbsp;w/TZ  |Time of last scan and update to this entry.|
 
 ## PostgreSQL CREATE statement
 
