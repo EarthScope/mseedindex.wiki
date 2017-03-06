@@ -62,7 +62,7 @@ The time values are guaranteed to indicate the earliest byte offset at which dat
 (time) 1425536784.00099 => 8192 (byte offset)
 (time) 1425542367.40500 => 24576 (byte offset)
 ...
-_latest_ => [0|1]
+                 latest => [0|1]
 ```
 
 If a data section contains 24 hours of data (typical for an archive) but the request is only for one hour, this information can be used to narrow the byte range in a file to read for a given request.
