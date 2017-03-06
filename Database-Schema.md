@@ -21,7 +21,7 @@ Other important use cases are to build various summaries of data holdings to rep
 |`quality`    |varchar(1)      |Quality identifier, e.g. SEED quality indicator|
 |`starttime`  |timestamp&nbsp;w/TZ  |Earliest time for data section with microsecond resolution|
 |`endtime`    |timestamp&nbsp;w/TZ  |Latest time for data section with microsecond resolution|
-|`samplerate` |numeric(10,6)   |Reference sample rate in samples/second|
+|`samplerate`<sup>1</sup>|numeric(10,6)   |Reference sample rate in samples/second|
 |`filename`   |varchar(256)    |Name of file containing data|
 |`byteoffset` |numeric(15,0)   |Byte offset in file to beginning of data section|
 |`bytes`      |numeric(15,0)   |Total number of bytes in the data section|
@@ -29,20 +29,19 @@ Other important use cases are to build various summaries of data holdings to rep
 |`timeindex`  |hstore          |A set of key-value pairs, where keys are epoch times and values are byte offsets|
 |`timespans`  |numrange[]      |Array of epoch time value ranges, the start and stop of each segment of data in section|
 |`timerates`  |numeric(10,6)[] |Array of sample rates corresponding to the `timespans`.  If **NULL** the reference _samplerate_ value is appropriate for all spans.|
-|`format`<sup>2</sup>  |varchar(8)      |Identifier for data format.  If **NULL** the format is miniSEED.|
+|`format`<sup>2</sup>|varchar(8)      |Identifier for data format.  If **NULL** the format is miniSEED.|
 |`filemodtime`|timestamp&nbsp;w/TZ  |Modification time of the file|
 |`updated`    |timestamp&nbsp;w/TZ  |Time of last update of the data section, changed when MD5 changes.  If no existing time present, will be the same as the modification time.|
 |`scanned`    |timestamp&nbsp;w/TZ  |Time of last scan and update to this entry.|
 
-1. A reference, nominal sample rate for the time spans in the entry, which matches one of the spans. Variations in sample rate, beyond tolerance for continuity, are tracked in the timerates field.
+1. A reference, nominal sample rate for the time spans in the entry, which matches one of the spans. When this value is not appropriate the for all time spans the actual sample rates are in the `timerates` field.
 
 2. Defined data format identifiers:
-
-** *NULL*: same as `ms`
-** `ms`: miniSEED format, unspecified version
-** `ms2`: miniSEED format, as defined by SEED 2.x
-** `sac`: SAC, Seismic Analysis Code, format
-** `gse2`: GSE 2.x or IMS 1.x format
+    * *NULL*: same as `ms`
+    * `ms`: miniSEED format, unspecified version
+    * `ms2`: miniSEED format, as defined by SEED 2.x
+    * `sac`: SAC, Seismic Analysis Code, format
+    * `gse2`: GSE 2.x or IMS 1.x format
 
 Only data records that contain time coverage (one or more samples and a non-zero sample rate) contribute to the time spans in the `timespans` field.  For entries with no time coverage, e.g. log records, SOH records, etc., `timespans` will be NULL.
 
