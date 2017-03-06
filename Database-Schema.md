@@ -43,13 +43,35 @@ Other important use cases are to build various summaries of data holdings to rep
     * `sac`: SAC, Seismic Analysis Code, format
     * `gse2`: GSE 2.x or IMS 1.x format
 
+#### About `timespans`
+
+The `timespans` field is an array of ranges, where each range is a time span stored as epoch time values (with microsecond resolution). These spans represent the contiguous time series segments contained in the data section.
+
 Only data records that contain time coverage (one or more samples and a non-zero sample rate) contribute to the time spans in the `timespans` field.  For entries with no time coverage, e.g. log records, SOH records, etc., `timespans` will be NULL.
 
 In some cases the `starttime` and `endtime` fields for a section can be different than the start and end times of spans in the `timespans` array. This can occur when there are record times with no coverage (0 samples or 0 sample rate) that are earlier or later than all spans with coverage.
 
+#### About `timeindex`
+
+The time index is a hash (aka unsorted list) of time values and byte offsets. The time values are stored as Unix epoch times with microsecond precision.
+
+The time values are guaranteed to indicate the earliest byte offset at which data from that time is present in the data section. This allows software to potentially identify a smaller range of the file to read for a given data selection. An example hash index might look like:
+
+(time) 1425531713.00000 => 4096 (byte offset)
+(time) 1425536784.00099 => 8192 (byte offset)
+(time) 1425542367.40500 => 24576 (byte offset)
+...
+_latest_ => [0|1]
+
+If a data section contains 24 hours of data (typical for an archive) but the request is only for one hour, this information can be used to narrow the byte range in a file to read for a given request.
+
+A special member of the hash with key value _latest_, if present, will be set to either 0 or 1 indicating whether the index also identifies byte offsets of the latest timed data.
+
+The guarantee that hash members indicate the earliest byte offset at which data for a specified time resides allows software to use the index to identify the best offset to start reading for a selected start time. If the index also represents latest times, the index may be used to identify the best offset to stop reading for a selected on end time.
+
 ## SQLite schema version 1.0
 
-The fields in the SQLite flavor of the schema have the same meaning as with PostgreSQL, but due to limitations have different data types and not row id is included.  The typing and field structure for SQLite are described below.
+The fields in the SQLite flavor of the schema have the same meaning as the [PostgreSQL schema](#postgresql-schema-version-10), but due to limitations have different data types and not row id is included.  The typing and field structure for SQLite are described below.
 
 | Field       | SQlite Type    | Structure |
 |:------------|:---------------|-------------|
