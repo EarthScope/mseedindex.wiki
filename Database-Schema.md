@@ -70,11 +70,11 @@ In some cases the `starttime` and `endtime` fields for a section can be differen
 
 The data format field contains a short identifier indicating the data format contained in the file (in the byte range for this entry).  Defined data format identifiers are as follows:
 
-    * **NULL**: same as `ms`
-    * `ms`: miniSEED format, unspecified version
-    * `ms2`: miniSEED format, as defined by SEED 2.x
-    * `sac`: SAC, Seismic Analysis Code, format
-    * `gse2`: GSE 2.x or IMS 1.x format
+* **NULL**: same as `ms`
+* `ms`: miniSEED format, unspecified version
+* `ms2`: miniSEED format, as defined by SEED 2.x
+* `sac`: SAC, Seismic Analysis Code, format
+* `gse2`: GSE 2.x or IMS 1.x format
 
 ## SQLite schema version 1.0
 
