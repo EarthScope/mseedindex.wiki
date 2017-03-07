@@ -1,5 +1,7 @@
 The mseedindex programs reads Mini-SEED, determines contiguous data sections of time series (same network, station, location, channel and quality) and synchronizes information about each data section with a database.
 
+For usage information see the [mseedindex manual](https://github.com/iris-edu/mseedindex/blob/master/doc/mseedindex.md) in the 'doc' directory.
+
 The [database schema](Database-Schema) is designed to serve as an index and summary of time series data to fulfill multiple needs.  One of the main use cases is to efficiently search for and access data, other important use cases are to build various summaries of data holdings.
 
 The location of a given section is represented in the database as starting at a byte offset in a file and a count of bytes that follow. Each section of data is a row in the schema.
@@ -16,10 +18,11 @@ When using Postgres the specified table is expected to exist.  When using SQLite
 
 ## Program flow
 
+The general program flow follows this pattern:
 
-# Read all the data in the specified file(s) and determine the summary details
-# For each file:
-    # Check the database for existing rows for file
-        # If existing rows exist for the same data scanned, compare MD5 sums and retain 'updated' time values if the data has not changed.
-    # Delete all rows for file
-    # Insert new rows for file
+* Read all the data in the specified file(s) and determine the summary details
+* For each file:
+  * Check the database for existing rows for file
+    * If existing rows exist for the same data scanned, compare MD5 sums and retain 'updated' time values if the data has not changed.
+  * Delete all rows for file
+  * Insert new rows for file
