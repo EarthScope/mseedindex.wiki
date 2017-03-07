@@ -23,6 +23,25 @@ The general program flow follows this pattern:
 * Read all the data in the specified file(s) and determine the summary details
 * For each file:
   * Check the database for existing rows for file
-    * If existing rows exist for the same data scanned, compare MD5 sums and retain 'updated' time values if the data has not changed.
+    * If existing rows exist for the same data scanned, compare MD5 sums and retain `updated` time values if the data has not changed.
   * Delete all rows for file
   * Insert new rows for file
+
+The DELETE and INSERT statements are performed in a transaction in order to guarantee than any queries reading this information do not miss any data.
+
+## Removing data from the index
+
+If a file in a data set is removed it should be removed from the index as well.  This must be done via SQL with a statement similar to:
+
+```SQL
+DELETE FROM timeseries.tsindex WHERE filename='<Filename>'
+```
+
+## Rules and guidelines for indexing
+
+* Files must be indexed in-place
+* The full, absolute path to files is stored by default regardless of how the file is specified
+* Files must be indexed whenever they are created or replaced in the archive
+* Index entries must be deleted if an archive file is removed, for example:
+  * _delete from tsindex where filename='<filename>'_
+* The exit value of mseedindex should be checked to be sure the indexing was successful
