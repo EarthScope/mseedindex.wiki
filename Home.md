@@ -8,4 +8,18 @@ Data files should be scanned or synchornized when they are in-place. By default 
 
 Any existing rows in the database that match the file being synchronized will be replaced during synchronization.  This operation is done as a database transaction containing all deletions and all insertions.  See [FILE VERSIONING section in the manual](https://github.com/iris-edu/mseedindex/blob/master/doc/mseedindex.md#file-versioning) for a description of how to avoid race conditions while simultaneously updating data files and extracting data.
 
-[PostgreSQL](https://www.postgresql.org/) (version >= 9.1) and [SQLite3](https://sqlite.org/) are supported as target databases.  When using Postgres the specified table is expected to exist.  When using SQLite both the database file and table will be created as needed, along with some indexes on common fields.
+## Supported databases
+
+[PostgreSQL](https://www.postgresql.org/) (version >= 9.1) and [SQLite3](https://sqlite.org/) are supported as target databases.  For PostgreSQL the _hstore_ extension is required and is included with any modern PostgreSQL installation.
+
+When using Postgres the specified table is expected to exist.  When using SQLite both the database file and table will be created as needed, along with some indexes on common fields.
+
+## Program flow
+
+
+# Read all the data in the specified file(s) and determine the summary details
+# For each file:
+    # Check the database for existing rows for file
+        # If existing rows exist for the same data scanned, compare MD5 sums and retain 'updated' time values if the data has not changed.
+    # Delete all rows for file
+    # Insert new rows for file
