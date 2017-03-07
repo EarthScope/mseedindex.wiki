@@ -37,7 +37,7 @@ If a file in a data set is removed it should be removed from the index as well. 
 DELETE FROM timeseries.tsindex WHERE filename='<Filename>'
 ```
 
-## Rules and guidelines for indexing
+## Guidelines for indexing
 
 * Files should be indexed in-place so the correct path is recorded
 * The full, absolute path to files is stored by default regardless of how the file is specified
@@ -46,3 +46,9 @@ DELETE FROM timeseries.tsindex WHERE filename='<Filename>'
 * The exit value of mseedindex should be checked to be sure the indexing was successful
 
 The _mseedindex_ program exits with a value of 0 if everything was successful and non-zero otherwise.
+
+## Tracking time series data updates
+
+The indexing table contains an MD5 sum that _mseedindex_ uses to determine when a data section changes. Data, or specifically a data section, can be moved in a file and the MD5 will still be the same and the indexer will know that the data in that section has not changed.
+
+The `updated` field tracks the last known time that a data section was changed. If there are no existing entries for given data (initial load) the `updated` field is set to the file modification time.
