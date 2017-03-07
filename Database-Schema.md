@@ -26,32 +26,19 @@ Other important use cases are to build various summaries of data holdings to rep
 |`byteoffset` |numeric(15,0)   |Byte offset in file to beginning of data section|
 |`bytes`      |numeric(15,0)   |Total number of bytes in the data section|
 |`hash`       |varchar(64)     |MD5 hash of data section|
-|`timeindex`  |hstore          |A set of key-value pairs, where keys are epoch times and values are byte offsets|
-|`timespans`  |numrange[]      |Array of epoch time value ranges, the start and stop of each segment of data in section|
+|`timeindex`<sup>2</sup>|hstore          |A set of key-value pairs, where keys are epoch times and values are byte offsets|
+|`timespans`<sup>3</sup>|numrange[]      |Array of epoch time value ranges, the start and stop of each segment of data in section|
 |`timerates`  |numeric(10,6)[] |Array of sample rates corresponding to the `timespans`.  If **NULL** the reference _samplerate_ value is appropriate for all spans.|
-|`format`<sup>2</sup>|varchar(8)      |Identifier for data format.  If **NULL** the format is miniSEED.|
+|`format`<sup>4</sup>|varchar(8)      |Identifier for data format.  If **NULL** the format is miniSEED.|
 |`filemodtime`|timestamp&nbsp;w/TZ  |Modification time of the file|
 |`updated`    |timestamp&nbsp;w/TZ  |Time of last update of the data section, changed when MD5 changes.  If no existing time present, will be the same as the modification time.|
 |`scanned`    |timestamp&nbsp;w/TZ  |Time of last scan and update to this entry.|
 
-1. A reference, nominal sample rate for the time spans in the entry, which matches one of the spans. When this value is not appropriate the for all time spans the actual sample rates are in the `timerates` field.
+#### 1. About `samplerate`
 
-2. Defined data format identifiers:
-    * **NULL**: same as `ms`
-    * `ms`: miniSEED format, unspecified version
-    * `ms2`: miniSEED format, as defined by SEED 2.x
-    * `sac`: SAC, Seismic Analysis Code, format
-    * `gse2`: GSE 2.x or IMS 1.x format
+This value is a reference, nominal sample rate for the time spans in the entry, which matches one of the spans. When this value is not appropriate the for all time spans the actual sample rates are in the `timerates` field.
 
-#### About `timespans`
-
-The `timespans` field is an array of ranges, where each range is a time span stored as epoch time values (with microsecond resolution). These spans represent the contiguous time series segments contained in the data section.
-
-Only data records that contain time coverage (one or more samples and a non-zero sample rate) contribute to the time spans in the `timespans` field.  For entries with no time coverage, e.g. log records, SOH records, etc., `timespans` will be NULL.
-
-In some cases the `starttime` and `endtime` fields for a section can be different than the start and end times of spans in the `timespans` array. This can occur when there are record times with no coverage (0 samples or 0 sample rate) that are earlier or later than all spans with coverage.
-
-#### About `timeindex`
+#### 2. About `timeindex`
 
 The time index is a hash (aka unsorted list) of time values and byte offsets. The time values are stored as Unix epoch times with microsecond precision.
 
@@ -70,6 +57,24 @@ If a data section contains 24 hours of data (typical for an archive) but the req
 A special member of the hash with key value _latest_, if present, will be set to either 0 or 1 indicating whether the index also identifies byte offsets of the latest timed data.
 
 The guarantee that hash members indicate the earliest byte offset at which data for a specified time resides allows software to use the index to identify the best offset to start reading for a selected start time. If the index also represents latest times, the index may be used to identify the best offset to stop reading for a selected on end time.
+
+#### 3. About `timespans`
+
+The `timespans` field is an array of ranges, where each range is a time span stored as epoch time values (with microsecond resolution). These spans represent the contiguous time series segments contained in the data section.
+
+Only data records that contain time coverage (one or more samples and a non-zero sample rate) contribute to the time spans in the `timespans` field.  For entries with no time coverage, e.g. log records, SOH records, etc., `timespans` will be NULL.
+
+In some cases the `starttime` and `endtime` fields for a section can be different than the start and end times of spans in the `timespans` array. This can occur when there are record times with no coverage (0 samples or 0 sample rate) that are earlier or later than all spans with coverage.
+
+#### 4. About `dataformat`
+
+The data format field contains a short identifier indicating the data format contained in the file (in the byte range for this entry).  Defined data format identifiers are as follows:
+
+    * **NULL**: same as `ms`
+    * `ms`: miniSEED format, unspecified version
+    * `ms2`: miniSEED format, as defined by SEED 2.x
+    * `sac`: SAC, Seismic Analysis Code, format
+    * `gse2`: GSE 2.x or IMS 1.x format
 
 ## SQLite schema version 1.0
 
