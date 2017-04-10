@@ -1,4 +1,4 @@
-# Building a time series index using [SQLite](https://www.sqlite.org/)
+## Building a time series index using [SQLite](https://www.sqlite.org/)
 
 In the most straightforward scenario indexing miniSEED in one or more files is as simple as:
 
@@ -8,7 +8,7 @@ This would create an SQLite database file named `timeseries.sqlite` if needed, a
 
 If files are changed, just run the command again on the file and all references in the index table will be updated.  See [FILE VERSIONING section in the manual](https://github.com/iris-edu/mseedindex/blob/master/doc/mseedindex.md#file-versioning) for a description of how to avoid race conditions while simultaneously updating data files and extracting data.
 
-## Steps for bulk indexing new data
+### Steps for bulk indexing new data
 
 1. *(Optional)* Turn on WAL mode for for more efficiency if loading a huge volume of data, especially if scanning files in parallel. Using the SQLite command line tool issue this statement: 
 
@@ -42,7 +42,7 @@ The `-noup` option instructs the program to *not* perform updates.  If the files
 
 The `all_channel_summary` table is a useful addition to very large index tables to optimize access.  This table is a summary with a row for each distinct network, station, location and channel with earliest and latest data times for each.  Such a table is usually much smaller than the main index table and can be used to expand wildcards and reduce any given query to the main index table to entries known to be present.  The [`fetchIndexInfo.py`](https://raw.githubusercontent.com/iris-edu/mseedindex/master/extra/fetchIndexInfo.py) script included in the repository illustrates how such a table can be used.
 
-# Building a time series index using [PostgreSQL](https://www.postgresql.org/)
+## Building a time series index using [PostgreSQL](https://www.postgresql.org/)
 
 If using PostgreSQL, the time series index table must already exist.  The table and useful indexes can be created using the statements described in the [Database Schema documentation](Database-Schema#postgresql-create-statement).
 
