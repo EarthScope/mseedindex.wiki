@@ -29,24 +29,6 @@ The general program flow follows this pattern:
 
 The DELETE and INSERT statements are performed in a transaction in order to guarantee than any queries reading this information do not miss any data.
 
-## Removing data from the index
-
-If a file in a data set is removed it should be removed from the index as well.  This must be done via SQL with a statement similar to:
-
-```SQL
-DELETE FROM timeseries.tsindex WHERE filename='<Filename>'
-```
-
-## Guidelines for indexing
-
-* Files should be indexed in-place so the correct path is recorded
-* The full, absolute path to files is stored by default regardless of how the file is specified
-* Files should be indexed whenever they are created or replaced in a data set
-* Index entries must be deleted (via SQL)[#removing-data-from-the-index] if an archive file is removed
-* The exit value of mseedindex should be checked to be sure the indexing was successful
-
-The _mseedindex_ program exits with a value of 0 if everything was successful and non-zero otherwise.
-
 ## Tracking time series data updates
 
 The indexing table contains an MD5 sum that _mseedindex_ uses to determine when a data section changes. Data, or specifically a data section, can be moved in a file and the MD5 will still be the same and the indexer will know that the data in that section has not changed.
