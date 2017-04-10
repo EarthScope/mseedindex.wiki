@@ -13,7 +13,7 @@ If files are changed, just run the command again on the file and all references 
 1. *(Optional)* Turn on WAL mode for for more efficiency if loading a huge volume of data, especially if scanning files in parallel. Using the SQLite command line tool open the database with `sqlite timeseries.sqlite` and issue this statement: 
 
     `sqlite timeseries.sqlite 'PRAGMA journal_mode=wal;'`
-1. Index each target file with `-noup`<sup>1</sup> option: 
+1. Index each target file with `-noup`[<sup>1</sup>](#1-about--noup) option: 
 
     ```for each file:
        mseedindex -sqlite timeseries.sqlite -noup miniSEEDfile
