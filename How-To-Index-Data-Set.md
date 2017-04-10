@@ -1,3 +1,13 @@
+## Guidelines for indexing
+
+* Files should be indexed in-place so the correct path is recorded
+* The full, absolute path to files is stored by default regardless of how the file is specified
+* Files should be indexed whenever they are created or replaced in a data set
+* Index entries must be deleted [via SQL](#removing-data-from-the-index) if an archive file is removed
+* The exit value of mseedindex should be checked to be sure the indexing was successful
+
+The _mseedindex_ program exits with a value of 0 if everything was successful and non-zero otherwise.
+
 ## Building a time series index using [SQLite](https://www.sqlite.org/)
 
 In the most straightforward scenario indexing miniSEED in one or more files is as simple as:
@@ -48,3 +58,10 @@ If using PostgreSQL, the time series index table must already exist.  The table 
 
 Once the table exists, indexing data is the same as described for SQlite except that the `-pghost` option must be specified to identify the database host.  Other options to specific port, database name, user and password are `-dbport`, `-dbname`, `-dbuser` and `-dbpass` respectively.
 
+## Removing data from the index
+
+If a file in a data set is removed it should be removed from the index as well.  This must be done via SQL with a statement similar to:
+
+```SQL
+DELETE FROM timeseries.tsindex WHERE filename='<Filename>'
+```
