@@ -34,7 +34,7 @@ If files are changed, just run the command again on the file and all references 
 
     `sqlite timeseries.sqlite 'PRAGMA journal_mode=delete;'`
 
-#### *1. About `-noup`*
+#### **1. About `-noup`**
 
 The `-noup` option instructs the program to *not* perform updates.  If the files to be scanned are known to be new to index this is more efficient as it avoids the need to search for and replace existing entries for a given file.
 
