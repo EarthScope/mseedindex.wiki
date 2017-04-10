@@ -4,7 +4,7 @@ In the most straightforward scenario indexing miniSEED in one or more files is a
 
 `$ mseedindex -sqlite timeseries.sqlite <miniSEED files>`
 
-This would create an SQLite database file named `timeseries.sqlite`, a table with the default name of `tsindex` (and associated indexes) and scan all specified files.
+This would create an SQLite database file named `timeseries.sqlite` if needed, a table with the default name of `tsindex` (and associated indexes) if needed and scan all specified files.
 
 If files are changed, just run the command again on the file and all references in the index table will be updated.  See [FILE VERSIONING section in the manual](https://github.com/iris-edu/mseedindex/blob/master/doc/mseedindex.md#file-versioning) for a description of how to avoid race conditions while simultaneously updating data files and extracting data.
 
@@ -18,7 +18,7 @@ If files are changed, just run the command again on the file and all references 
     ```for each file:
        mseedindex -sqlite timeseries.sqlite -noup miniSEEDfile
     ```
-1. *(Optional)* Create the all_channel_summary table, useful for optimizing queries to large index tables.  Using the SQLite command line tool open the database with `sqlite timeseries.sqlite` and issue these statements: 
+1. *(Optional)* Create the all_channel_summary[<sup>2</sup>](#2-about-all_channel_summary) table, useful for optimizing queries to large index tables.  Using the SQLite command line tool open the database with `sqlite timeseries.sqlite` and issue these statements: 
 
    ```DROP TABLE IF EXISTS all_channel_summary;
    CREATE TABLE all_channel_summary AS
@@ -27,7 +27,7 @@ If files are changed, just run the command again on the file and all references 
       FROM tsindex
       GROUP BY 1,2,3,4;
     ```
-1. *(Optional)* Run ANALYZE on index table to increase usage.  Using the SQLite command line tool open the database with `sqlite timeseries.sqlite` and issue this statement: 
+1. *(Optional)* Run ANALYZE on index table to optimize table index usage.  This can take some time.  Using the SQLite command line tool open the database with `sqlite timeseries.sqlite` and issue this statement: 
 
     `sqlite timeseries.sqlite 'ANALYZE tsindex;'`
 1. *(Optional)* If you turned on WAL mode, you may wish to turn it back off for compatibility with older versions of SQLite.  It should not effect SELECT query efficiency.  Using the SQLite command line tool open the database with `sqlite timeseries.sqlite` and issue this statement: 
@@ -37,6 +37,10 @@ If files are changed, just run the command again on the file and all references 
 #### **1. About `-noup`**
 
 The `-noup` option instructs the program to *not* perform updates.  If the files to be scanned are known to be new to index this is more efficient as it avoids the need to search for and replace existing entries for a given file.
+
+#### **2. About all_channel_summary**
+
+The `all_channel_summary` table is a useful addition to very large index tables to optimize access.  This table is a summary with a row for each distinct network, station, location and channel with earliest and latest data times for each.  Such a table is usually much smaller than the main index table and can be used to expand wildcards and reduce any given query to the main index table to entries known to be present.  The `fetchIndexInfo.py` script included in the repository illustrates how such a table can be used.
 
 # Building a time series index using [PostgreSQL](https://www.postgresql.org/)
 
