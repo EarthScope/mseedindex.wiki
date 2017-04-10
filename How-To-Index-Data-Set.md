@@ -65,3 +65,5 @@ If a file in a data set is removed it should be removed from the index as well. 
 ```SQL
 DELETE FROM timeseries.tsindex WHERE filename='<Filename>'
 ```
+
+Ideally a file would be removed from the index prior to being removed from the file system to avoid inconsistencies between the index and existing files.
