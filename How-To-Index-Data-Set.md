@@ -1,10 +1,10 @@
 ## Guidelines for indexing
 
-* Files should be indexed in-place so the correct path is recorded
-* The full, absolute path to files is stored by default regardless of how the file is specified
-* Files should be indexed whenever they are created or replaced in a data set
-* Index entries must be deleted [via SQL](#removing-data-from-the-index) if an archive file is removed
-* The exit value of mseedindex should be checked to be sure the indexing was successful
+* Files should be indexed in-place so the correct path is recorded.
+* The full, absolute path to files is stored by default regardless of how the file is specified.  This behavior can be optionally modified using the `-kp` (keep path) option.
+* Files should be indexed whenever they are created or replaced in a data set.
+* Index entries must be deleted [via SQL](#removing-data-from-the-index) if an archive file is removed.
+* The exit value of mseedindex should be checked to be sure the indexing was successful.
 
 The _mseedindex_ program exits with a value of 0 if everything was successful and non-zero otherwise.
 
