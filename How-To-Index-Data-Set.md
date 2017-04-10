@@ -40,7 +40,7 @@ The `-noup` option instructs the program to *not* perform updates.  If the files
 
 #### **2. About all_channel_summary**
 
-The `all_channel_summary` table is a useful addition to very large index tables to optimize access.  This table is a summary with a row for each distinct network, station, location and channel with earliest and latest data times for each.  Such a table is usually much smaller than the main index table and can be used to expand wildcards and reduce any given query to the main index table to entries known to be present.  The `fetchIndexInfo.py` script included in the repository illustrates how such a table can be used.
+The `all_channel_summary` table is a useful addition to very large index tables to optimize access.  This table is a summary with a row for each distinct network, station, location and channel with earliest and latest data times for each.  Such a table is usually much smaller than the main index table and can be used to expand wildcards and reduce any given query to the main index table to entries known to be present.  The [`fetchIndexInfo.py`](https://raw.githubusercontent.com/iris-edu/mseedindex/master/extra/fetchIndexInfo.py) script included in the repository illustrates how such a table can be used.
 
 # Building a time series index using [PostgreSQL](https://www.postgresql.org/)
 
