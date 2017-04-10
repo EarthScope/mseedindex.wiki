@@ -1,6 +1,4 @@
-# Building a time series index for miniSEED
-
-## Using [SQLite](https://www.sqlite.org/)
+# Building a time series index using [SQLite](https://www.sqlite.org/)
 
 In the most straightforward scenario indexing miniSEED in one or more files is as simple as:
 
@@ -8,7 +6,9 @@ In the most straightforward scenario indexing miniSEED in one or more files is a
 
 This would create an SQLite database file named `timeseries.sqlite`, a table with the default name of `tsindex` (and associated indexes) and scan all specified files.
 
-### Steps for bulk indexing new data
+If files are changed, just run the command again on the file and all references in the index table will be updated.  See [FILE VERSIONING section in the manual](https://github.com/iris-edu/mseedindex/blob/master/doc/mseedindex.md#file-versioning) for a description of how to avoid race conditions while simultaneously updating data files and extracting data.
+
+## Steps for bulk indexing new data
 
 1. *(Optional)* Turn on WAL mode for for more efficiency if loading a huge volume of data, especially if scanning files in parallel. Using the SQLite command line tool open the database with `sqlite timeseries.sqlite` and issue this statement: 
 
@@ -33,3 +33,10 @@ This would create an SQLite database file named `timeseries.sqlite`, a table wit
 1. *(Optional)* If you turned on WAL mode, you may wish to turn it back off for compatibility with older versions of SQLite.  It should not effect SELECT query efficiency.  Using the SQLite command line tool open the database with `sqlite timeseries.sqlite` and issue this statement: 
 
     `sqlite timeseries.sqlite 'PRAGMA journal_mode=delete;'`
+
+# Building a time series index using [PostgreSQL](https://www.postgresql.org/)
+
+If using PostgreSQL, the time series index table must already exist.  The table and useful indexes can be created using the statements described in the [Database Schema documentation](Database-Schema#postgresql-create-statement).
+
+Once the table exists, indexing data is the same as described for SQlite except that the `-pghost` option must be specified to identify the database host.  Other options to specific port, database name, user and password are `-dbport`, `-dbname`, `-dbuser` and `-dbpass` respectively.
+
