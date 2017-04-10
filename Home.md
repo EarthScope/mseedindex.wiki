@@ -6,9 +6,9 @@ The [database schema](Database-Schema) is designed to serve as an index and summ
 
 The location of a given section is represented in the database as starting at a byte offset in a file and a count of bytes that follow. Each section of data is a row in the schema.
 
-Data files should be scanned or synchornized when they are in-place. By default the absolute path to each input file will be resolved and stored.
+Data files should be scanned or synchronized when they are in-place. By default the absolute path to each input file will be resolved and stored.
 
-Any existing rows in the database that match the file being synchronized will be replaced during synchronization.  This operation is done as a database transaction containing all deletions and all insertions.  See [FILE VERSIONING section in the manual](https://github.com/iris-edu/mseedindex/blob/master/doc/mseedindex.md#file-versioning) for a description of how to avoid race conditions while simultaneously updating data files and extracting data.
+Any existing rows in the database that match the file being synchronized will be replaced during synchronization.  This operation is done as a database transaction containing all deletions and all insertions.  See [FILE VERSIONING section in the manual](doc/mseedindex.md#file-versioning) for a description of how to avoid race conditions while simultaneously updating data files and extracting data.
 
 ## Supported databases
 
