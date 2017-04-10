@@ -10,7 +10,7 @@ If files are changed, just run the command again on the file and all references 
 
 ## Steps for bulk indexing new data
 
-1. *(Optional)* Turn on WAL mode for for more efficiency if loading a huge volume of data, especially if scanning files in parallel. Using the SQLite command line tool open the database with `sqlite timeseries.sqlite` and issue this statement: 
+1. *(Optional)* Turn on WAL mode for for more efficiency if loading a huge volume of data, especially if scanning files in parallel. Using the SQLite command line tool issue this statement: 
 
     `sqlite timeseries.sqlite 'PRAGMA journal_mode=wal;'`
 1. Index each target file with `-noup`[<sup>1</sup>](#1-about--noup) option: 
@@ -18,7 +18,7 @@ If files are changed, just run the command again on the file and all references 
     ```for each file:
        mseedindex -sqlite timeseries.sqlite -noup miniSEEDfile
     ```
-1. *(Optional)* Create the all_channel_summary[<sup>2</sup>](#2-about-all_channel_summary) table, useful for optimizing queries to large index tables.  Using the SQLite command line tool open the database with `sqlite timeseries.sqlite` and issue these statements: 
+1. *(Optional)* Create the all_channel_summary[<sup>2</sup>](#2-about-all_channel_summary) table, useful for optimizing queries to large index tables.  Using the SQLite command line tool issue these statements: 
 
    ```DROP TABLE IF EXISTS all_channel_summary;
    CREATE TABLE all_channel_summary AS
@@ -27,10 +27,10 @@ If files are changed, just run the command again on the file and all references 
       FROM tsindex
       GROUP BY 1,2,3,4;
     ```
-1. *(Optional)* Run ANALYZE on index table to optimize table index usage.  This can take some time.  Using the SQLite command line tool open the database with `sqlite timeseries.sqlite` and issue this statement: 
+1. *(Optional)* Run ANALYZE on index table to optimize table index usage.  This can take some time.  Using the SQLite command line tool issue this statement:  
 
     `sqlite timeseries.sqlite 'ANALYZE tsindex;'`
-1. *(Optional)* If you turned on WAL mode, you may wish to turn it back off for compatibility with older versions of SQLite.  It should not effect SELECT query efficiency.  Using the SQLite command line tool open the database with `sqlite timeseries.sqlite` and issue this statement: 
+1. *(Optional)* If you turned on WAL mode, you may wish to turn it back off for compatibility with older versions of SQLite.  It should not effect SELECT query efficiency.  Using the SQLite command line tool issue this statement:  
 
     `sqlite timeseries.sqlite 'PRAGMA journal_mode=delete;'`
 
