@@ -29,11 +29,11 @@ If files are changed, just run the command again on the file and all references 
     for each file:
        mseedindex -sqlite timeseries.sqlite -noup miniSEEDfile
     ```
-1. *(Optional)* Create the all_channel_summary[<sup>2</sup>](#2-about-all_channel_summary) table, useful for optimizing queries to large index tables.  Using the SQLite command line tool issue these statements: 
+1. *(Optional)* Create the summary[<sup>2</sup>](#2-about-summary) table, useful for optimizing queries to large index tables.  Using the SQLite command line tool issue these statements (assuming the index table name is `tsindex`): 
 
    ```
-   DROP TABLE IF EXISTS all_channel_summary;
-   CREATE TABLE all_channel_summary AS
+   DROP TABLE IF EXISTS tsindex_summary;
+   CREATE TABLE tsindex_summary AS
       SELECT network,station,location,channel,
       min(starttime) AS earliest, max(endtime) AS latest, datetime('now') as updt
       FROM tsindex
@@ -50,9 +50,9 @@ If files are changed, just run the command again on the file and all references 
 
 The `-noup` option instructs the program to *not* perform updates.  If the files to be scanned are known to be new to the index this is more efficient as it avoids the need to search for and replace existing entries for a given file.
 
-#### **2. About all_channel_summary**
+#### **2. About summary**
 
-The `all_channel_summary` table is a useful addition to very large index tables to optimize access.  This table is a summary with a row for each distinct network, station, location and channel with earliest and latest data times for each.  Such a table is usually much smaller than the main index table and can be used to expand wildcards and reduce any given query to the main index table to entries known to be present.  The [`fetchIndexInfo.py`](https://raw.githubusercontent.com/iris-edu/mseedindex/master/extra/fetchIndexInfo.py) script included in the repository illustrates how such a table can be used.
+The `summary` table is a useful addition to very large index tables to optimize access.  This table is a summary with a row for each distinct network, station, location and channel with earliest and latest data times for each.  Such a table is usually much smaller than the main index table and can be used to expand wildcards and reduce any given query to the main index table to entries known to be present.  The [`fetchIndexInfo.py`](https://raw.githubusercontent.com/iris-edu/mseedindex/master/extra/fetchIndexInfo.py) script included in the repository illustrates how such a table can be used.
 
 ## Building a time series index using [PostgreSQL](https://www.postgresql.org/)
 
