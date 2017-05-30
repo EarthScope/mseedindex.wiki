@@ -4,12 +4,12 @@ One of the main uses is to efficiently search for and access data by minimizing 
 
 Other important use cases are to build various summaries of data holdings to report data availability, synchronize holdings, etc.
 
-* [PostgreSQL schema version 1.1](#postgresql-schema-version-10)
-* [SQLite schema version 1.1](#sqlite-schema-version-10)
+* [PostgreSQL schema version 1.1](#postgresql-schema-version-11)
+* [SQLite schema version 1.1](#sqlite-schema-version-11)
 * [PostgreSQL CREATE statement](#postgresql-create-statement)
 * [Suggested PostgreSQL indexes](#suggested-postgresql-indexes)
 
-# PostgreSQL schema version 1.0
+# PostgreSQL schema version 1.1
 
 | Field       | Postgres Type   | Description |
 |:------------|:----------------|-------------|
@@ -77,7 +77,7 @@ The data format field contains a short identifier indicating the data format con
 * `sac`: SAC, Seismic Analysis Code, format
 * `gse2`: GSE 2.x or IMS 1.x format
 
-## SQLite schema version 1.0
+## SQLite schema version 1.1
 
 The fields in the SQLite flavor of the schema have the same meaning as the [PostgreSQL schema](#postgresql-schema-version-10), but due to limitations have different data types and not row id is included.  The typing and field structure for SQLite are described below.
 
@@ -88,6 +88,7 @@ The fields in the SQLite flavor of the schema have the same meaning as the [Post
 |`location`   |TEXT    |String|
 |`channel`    |TEXT    |String|
 |`quality`    |TEXT    |String (single character)|
+|`version`    |INTEGER |Integer|
 |`starttime`  |TEXT    |String in format: 'YYYY-MM-DDTHH:MM:SS.ssssss', always UTC|
 |`endtime`    |TEXT    |String in format: 'YYYY-MM-DDTHH:MM:SS.ssssss', always UTC|
 |`samplerate` |REAL    |Floating point number|
