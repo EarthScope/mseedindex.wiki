@@ -4,31 +4,32 @@ One of the main uses is to efficiently search for and access data by minimizing 
 
 Other important use cases are to build various summaries of data holdings to report data availability, synchronize holdings, etc.
 
-* [PostgreSQL schema version 1.0](#postgresql-schema-version-10)
-* [SQLite schema version 1.0](#sqlite-schema-version-10)
+* [PostgreSQL schema version 1.1](#postgresql-schema-version-10)
+* [SQLite schema version 1.1](#sqlite-schema-version-10)
 * [PostgreSQL CREATE statement](#postgresql-create-statement)
 * [Suggested PostgreSQL indexes](#suggested-postgresql-indexes)
 
 # PostgreSQL schema version 1.0
 
-| Field       | Postgres Type  | Description |
-|:------------|:---------------|-------------|
-|`id`         |serial/int      |A row identifier, auto-incrementing|
-|`network`    |varchar(2)      |Network identifier, e.g. SEED network code|
-|`station`    |varchar(5)      |Station identifier, e.g. SEED station code|
-|`location`   |varchar(2)      |Location identifier, e.g. SEED location ID|
-|`channel`    |varchar(3)      |Channel identifier, e.g. SEED channel codes|
-|`quality`    |varchar(1)      |Quality identifier, e.g. SEED quality indicator|
+| Field       | Postgres Type   | Description |
+|:------------|:----------------|-------------|
+|`id`         |bigserial/bigint |A row identifier, auto-incrementing|
+|`network`    |text             |Network identifier, e.g. SEED network code|
+|`station`    |text             |Station identifier, e.g. SEED station code|
+|`location`   |text             |Location identifier, e.g. SEED location ID|
+|`channel`    |text             |Channel identifier, e.g. SEED channel codes|
+|`quality`    |text             |Quality identifier, e.g. SEED quality indicator|
+|`version`    |smallint         |Data version identifier, data center specific|
 |`starttime`  |timestamp&nbsp;w/TZ  |Earliest time for data section with microsecond resolution|
 |`endtime`    |timestamp&nbsp;w/TZ  |Latest time for data section with microsecond resolution|
-|`samplerate`<sup>1</sup>|numeric(10,6)   |Reference sample rate in samples/second|
-|`filename`   |varchar(256)    |Name of file containing data|
-|`byteoffset` |numeric(15,0)   |Byte offset in file to beginning of data section|
-|`bytes`      |numeric(15,0)   |Total number of bytes in the data section|
-|`hash`       |varchar(64)     |MD5 hash of data section|
+|`samplerate`<sup>1</sup>|numeric      |Reference sample rate in samples/second|
+|`filename`   |text             |Name of file containing data|
+|`byteoffset` |bigint           |Byte offset in file to beginning of data section|
+|`bytes`      |bigint           |Total number of bytes in the data section|
+|`hash`       |text             |MD5 hash of data section|
 |`timeindex`<sup>2</sup>|hstore          |A set of key-value pairs, where keys are epoch times and values are byte offsets|
 |`timespans`<sup>3</sup>|numrange[]      |Array of epoch time value ranges, the start and stop of each segment of data in section|
-|`timerates`  |numeric(10,6)[] |Array of sample rates corresponding to the `timespans`.  If **NULL** the reference _samplerate_ value is appropriate for all spans.|
+|`timerates`  |numeric[] |Array of sample rates corresponding to the `timespans`.  If **NULL** the reference _samplerate_ value is appropriate for all spans.|
 |`format`<sup>4</sup>|varchar(8)      |Identifier for data format.  If **NULL** the format is miniSEED.|
 |`filemodtime`|timestamp&nbsp;w/TZ  |Modification time of the file|
 |`updated`    |timestamp&nbsp;w/TZ  |Time of last update of the data section, changed when MD5 changes.  If no existing time present, will be the same as the modification time.|
@@ -166,3 +167,13 @@ CREATE INDEX tsindex_updated_idx
   USING btree
   (updated);
 ```
+
+## Schema version changes
+
+### Version 1.0 to 1.1
+
+* Change `id` from serial/int to bigserial/bigint for scalability.
+* Change fields `network`, `station`, `location`, `channel`, `quality`, `filename`, `format` and `hash` from varchar() to text, effectively removing length limit.
+* Change fields `samplerate` and `timerates` from numeric(10,6) to numeric, effectively removing lengths.
+* Change fields `byteoffset` and `bytes` from numeric(15,0) for scalability, efficiency and reduced size.
+* Add `version` (smallint) field.
