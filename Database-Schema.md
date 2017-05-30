@@ -173,8 +173,8 @@ CREATE INDEX tsindex_updated_idx
 
 ### Version 1.0 to 1.1
 
-* Change `id` from serial/int to bigserial/bigint for scalability.
-* Change fields `network`, `station`, `location`, `channel`, `quality`, `filename`, `format` and `hash` from varchar() to text, effectively removing length limit.
-* Change fields `samplerate` and `timerates` from numeric(10,6) to numeric, effectively removing lengths.
-* Change fields `byteoffset` and `bytes` from numeric(15,0) for scalability, efficiency and reduced size.
+* Change `id` from *serial*(int) to *bigserial*(bigint) for scalability.
+* Change fields `network`, `station`, `location`, `channel`, `quality`, `filename`, `format` and `hash` from *varchar()* to *text*, effectively removing length limit.
+* Change fields `samplerate` and `timerates` from *numeric(10,6)* to *numeric*, effectively removing lengths.
+* Change fields `byteoffset` and `bytes` from *numeric(15,0)* to *bigint* for scalability, efficiency and reduced size.
 * Add `version` (smallint) field.
