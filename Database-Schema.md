@@ -19,7 +19,7 @@ Other important use cases are to build various summaries of data holdings to rep
 |`location`   |text             |Location identifier, e.g. SEED location ID|
 |`channel`    |text             |Channel identifier, e.g. SEED channel codes|
 |`quality`    |text             |Quality identifier, e.g. SEED quality indicator|
-|`version`    |smallint         |Data version identifier, data center specific|
+|`version`    |smallint         |Data version identifier, data center specific.  If **NULL** version is unknown.|
 |`starttime`  |timestamp&nbsp;w/TZ  |Earliest time for data section with microsecond resolution|
 |`endtime`    |timestamp&nbsp;w/TZ  |Latest time for data section with microsecond resolution|
 |`samplerate`<sup>1</sup>|numeric      |Reference sample rate in samples/second|
