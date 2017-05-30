@@ -13,7 +13,7 @@ Other important use cases are to build various summaries of data holdings to rep
 
 | Field       | Postgres Type   | Description |
 |:------------|:----------------|-------------|
-|`id`         |bigserial/bigint |A row identifier, auto-incrementing|
+|`id`         |bigserial (bigint) |A row identifier, auto-incrementing|
 |`network`    |text             |Network identifier, e.g. SEED network code|
 |`station`    |text             |Station identifier, e.g. SEED station code|
 |`location`   |text             |Location identifier, e.g. SEED location ID|
@@ -30,7 +30,7 @@ Other important use cases are to build various summaries of data holdings to rep
 |`timeindex`<sup>2</sup>|hstore          |A set of key-value pairs, where keys are epoch times and values are byte offsets|
 |`timespans`<sup>3</sup>|numrange[]      |Array of epoch time value ranges, the start and stop of each segment of data in section|
 |`timerates`  |numeric[] |Array of sample rates corresponding to the `timespans`.  If **NULL** the reference _samplerate_ value is appropriate for all spans.|
-|`format`<sup>4</sup>|varchar(8)      |Identifier for data format.  If **NULL** the format is miniSEED.|
+|`format`<sup>4</sup>|text          |Identifier for data format.  If **NULL** the format is miniSEED.|
 |`filemodtime`|timestamp&nbsp;w/TZ  |Modification time of the file|
 |`updated`    |timestamp&nbsp;w/TZ  |Time of last update of the data section, changed when MD5 changes.  If no existing time present, will be the same as the modification time.|
 |`scanned`    |timestamp&nbsp;w/TZ  |Time of last scan and update to this entry.|
@@ -117,22 +117,23 @@ A create statement and suggested indexes for [PostgreSQL](https://www.postgresql
 CREATE TABLE tsindex
 (
   id serial,
-  network character varying(2) NOT NULL,
-  station character varying(5) NOT NULL,
-  location character varying(2) NOT NULL,
-  channel character varying(3) NOT NULL,
-  quality character varying(1) NOT NULL,
+  network character text NOT NULL,
+  station character text NOT NULL,
+  location character text NOT NULL,
+  channel character text NOT NULL,
+  quality character text NOT NULL,
+  version smallint,
   starttime timestamp with time zone NOT NULL,
   endtime timestamp with time zone NOT NULL,
-  samplerate numeric(10,6) NOT NULL,
-  filename character varying(256) NOT NULL,
-  byteoffset numeric(15,0) NOT NULL,
-  bytes numeric(15,0) NOT NULL,
-  hash character varying(64),
+  samplerate numeric NOT NULL,
+  filename character text NOT NULL,
+  byteoffset bigint NOT NULL,
+  bytes bigint NOT NULL,
+  hash character text,
   timeindex hstore,
   timespans numrange[],
-  timerates numeric(10,6)[],
-  format character varying(8),
+  timerates numeric[],
+  format character text,
   filemodtime timestamp with time zone NOT NULL,
   updated timestamp with time zone NOT NULL,
   scanned timestamp with time zone NOT NULL
