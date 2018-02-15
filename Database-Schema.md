@@ -1,4 +1,4 @@
-The database schema is designed to serve as an index and summary of time series data to address multiple use cases.
+The time series index database schema is designed to serve as a general index and summary of time series data to address multiple use cases.
 
 One of the main uses is to efficiently search for and access data by minimizing the need to read data unnecessarily.  To this end, a row in the indexing schema represents a contiguous section, aka byte range, of a file containing data from the same time series.  For miniSEED this means a section of a file containing data records from the same network, station, location, channel and quality.   The data section may contain out of order records (although it is better if they are in time order) or time tears (gaps or overlaps) but it will be the same time series.
 
