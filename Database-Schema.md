@@ -8,6 +8,7 @@ Other important use cases are to build various summaries of data holdings to rep
 * [SQLite schema version 1.1](#sqlite-schema-version-11)
 * [PostgreSQL CREATE statement](#postgresql-create-statement)
 * [Suggested PostgreSQL indexes](#suggested-postgresql-indexes)
+* [Suggested time series summary table](#suggested-time-series-summary-table)
 
 # PostgreSQL schema version 1.1
 
@@ -168,6 +169,19 @@ CREATE INDEX tsindex_updated_idx
   ON tsindex
   USING btree
   (updated);
+```
+
+## Suggested time series summary table
+
+Some software packages that use the time series index benefit greatly from a summary table, in particular for SQLite versions of the database.  The suggested summary table can be (re-)created with these statements:
+
+```SQL
+DROP TABLE IF EXISTS tsindex_summary;
+CREATE TABLE tsindex_summary AS
+  SELECT network,station,location,channel
+  min(starttime) AS earliest, max(endtime) AS latest, datetime('now') as updt
+  FROM tsindex
+  GROUP BY 1,2,3,4;
 ```
 
 ## Schema version changes
