@@ -173,7 +173,7 @@ CREATE INDEX tsindex_updated_idx
 
 ## Suggested time series summary table
 
-Some software packages that use the time series index benefit greatly from a summary table, in particular for SQLite versions of the database.  The suggested summary table can be (re-)created with these statements:
+Some software packages that use a time series index database benefit greatly from a summary table.  The suggested summary table can be (re-)created with these statements:
 
 ```SQL
 DROP TABLE IF EXISTS tsindex_summary;
