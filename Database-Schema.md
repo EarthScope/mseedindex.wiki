@@ -178,7 +178,7 @@ Some software packages that use a time series index database benefit greatly fro
 ```SQL
 DROP TABLE IF EXISTS tsindex_summary;
 CREATE TABLE tsindex_summary AS
-  SELECT network,station,location,channel
+  SELECT network,station,location,channel,
   min(starttime) AS earliest, max(endtime) AS latest, datetime('now') as updt
   FROM tsindex
   GROUP BY 1,2,3,4;
