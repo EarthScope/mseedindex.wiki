@@ -56,7 +56,7 @@ The time values are guaranteed to indicate the earliest byte offset at which dat
 
 If a data section contains 24 hours of data (typical for an archive) but the request is only for one hour, this information can be used to narrow the byte range in a file to read for a given request.
 
-A special member of the hash with key value _latest_, if present, will be set to either 0 or 1 indicating whether the index also identifies byte offsets of the latest timed data.
+A special member of the hash with key of _latest_, if present, will be set to either 0 or 1 indicating whether the index also identifies byte offsets of the latest timed data.
 
 The guarantee that hash members indicate the earliest byte offset at which data for a specified time resides allows software to use the index to identify the best offset to start reading for a selected start time. If the index also represents latest times, the index may be used to identify the best offset to stop reading for a selected on end time.
 
