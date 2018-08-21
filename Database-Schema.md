@@ -19,7 +19,7 @@ Other important use cases are to build various summaries of data holdings to rep
 |`station`    |text             |Station identifier, e.g. SEED station code|
 |`location`   |text             |Location identifier, e.g. SEED location ID|
 |`channel`    |text             |Channel identifier, e.g. SEED channel codes|
-|`quality`    |text             |Quality identifier, e.g. SEED quality indicator|
+|`quality`    |text             |Quality identifier, e.g. SEED quality indicator.  If **NULL** quality is unknown.|
 |`version`    |smallint         |Data version identifier, data center specific.  If **NULL** version is unknown.|
 |`starttime`  |timestamp&nbsp;w/TZ  |Earliest time for data section with microsecond resolution|
 |`endtime`    |timestamp&nbsp;w/TZ  |Latest time for data section with microsecond resolution|
@@ -123,7 +123,7 @@ CREATE TABLE tsindex
   station character text NOT NULL,
   location character text NOT NULL,
   channel character text NOT NULL,
-  quality character text NOT NULL,
+  quality character text,
   version smallint,
   starttime timestamp with time zone NOT NULL,
   endtime timestamp with time zone NOT NULL,
