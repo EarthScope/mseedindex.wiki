@@ -183,6 +183,7 @@ CREATE TABLE tsindex_summary AS
   FROM tsindex
   GROUP BY 1,2,3,4;
 ```
+Alternatively, a materialized view with the same definition is a simple way to maintain the summary for repositories that change over time.
 
 ## Schema version changes
 
