@@ -62,7 +62,7 @@ The guarantee that hash members indicate the earliest byte offset at which data 
 
 #### 3. About `timespans`
 
-The `timespans` field is an array of ranges, where each range is a time span stored as epoch time values (with microsecond resolution). These spans represent the contiguous time series segments contained in the data section.  If the data are not a time series, e.g. sample rate of 0, then `timespans` field should be NULL.
+The `timespans` field is an array of ranges, where each range is a time span stored as epoch time values (with microsecond resolution). These spans represent the contiguous time series segments contained in the data section.
 
 Only data records that contain time coverage (one or more samples and a non-zero sample rate) contribute to the time spans in the `timespans` field.  For entries with no time coverage, e.g. log records, SOH records, etc., `timespans` will be NULL.
 
