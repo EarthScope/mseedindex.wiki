@@ -80,7 +80,7 @@ The data format field contains a short identifier indicating the data format con
 
 ## SQLite schema version 1.1
 
-The fields in the SQLite flavor of the schema have the same meaning as the [PostgreSQL schema](#postgresql-schema-version-10), but due to limitations have different data types and not row id is included.  The typing and field structure for SQLite are described below.
+The fields in the SQLite flavor of the schema have the same meaning as the [PostgreSQL schema](#postgresql-schema-version-10), but due to limitations have different data types and no row 'id' is included.  The typing and field structure for SQLite are described below.
 
 | Field       | SQlite Type    | Structure |
 |:------------|:---------------|-------------|
