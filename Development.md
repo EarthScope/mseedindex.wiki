@@ -35,4 +35,4 @@ Pushing to **test PyPI** can be done via:
 
     twine upload --repository-url https://test.pypi.org/legacy/ dist/*
     ...
-    pip install --index-url https://test.pypi.org/simple/
+    pip install --index-url https://test.pypi.org/simple/ mseedindex
