@@ -47,9 +47,9 @@ The time index is a hash (aka unsorted list) of time values and byte offsets. Th
 The time values are guaranteed to indicate the earliest byte offset at which data from that time is present in the data section. This allows software to potentially identify a smaller range of the file to read for a given data selection. An example hash index might look like:
 
 ```
-(time) 1425531713.00000 => 4096 (byte offset)
-(time) 1425536784.00099 => 8192 (byte offset)
-(time) 1425542367.40500 => 24576 (byte offset)
+(time) 1425531713.000000 => 4096 (byte offset)
+(time) 1425536784.000999 => 8192 (byte offset)
+(time) 1425542367.405000 => 24576 (byte offset)
 ...
                  latest => [0|1]
 ```
