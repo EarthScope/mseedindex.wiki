@@ -118,7 +118,7 @@ A create statement and suggested indexes for [PostgreSQL](https://www.postgresql
 ```SQL
 CREATE TABLE tsindex
 (
-  id bigserial,
+  id bigint PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
   network character text NOT NULL,
   station character text NOT NULL,
   location character text NOT NULL,
