@@ -119,28 +119,29 @@ A create statement and suggested indexes for [PostgreSQL](https://www.postgresql
 CREATE TABLE tsindex
 (
   id bigint PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-  network character text NOT NULL,
-  station character text NOT NULL,
-  location character text NOT NULL,
-  channel character text NOT NULL,
-  quality character text,
+  network text NOT NULL,
+  station text NOT NULL,
+  location text NOT NULL,
+  channel text NOT NULL,
+  quality text,
   version smallint,
   starttime timestamp with time zone NOT NULL,
   endtime timestamp with time zone NOT NULL,
   samplerate numeric NOT NULL,
-  filename character text NOT NULL,
+  filename text NOT NULL,
   byteoffset bigint NOT NULL,
   bytes bigint NOT NULL,
-  hash character text,
+  hash text,
   timeindex hstore,
   timespans numrange[],
   timerates numeric[],
-  format character text,
+  format text,
   filemodtime timestamp with time zone NOT NULL,
   updated timestamp with time zone NOT NULL,
   scanned timestamp with time zone NOT NULL
 );
 ```
+(updated statement 2021-01-01)
 
 ## Suggested PostgreSQL indexes
 
